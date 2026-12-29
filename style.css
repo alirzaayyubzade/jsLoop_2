@@ -1,0 +1,26 @@
+/* * {
+    list-style-type: none;
+}
+
+
+body {
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+
+}
+
+
+ul {
+
+    margin: 0 auto;
+
+    .list-items {
+        color: red;
+    }
+
+    li {
+        font-size: 30px;
+        margin-top: 10px;
+    }
+} */
