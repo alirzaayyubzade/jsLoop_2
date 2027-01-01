@@ -1,335 +1,268 @@
 
-// "use strict";
-
-// function getName(name) {
-
-//     console.log(name + ' is active now')
-// }
-
-// getName('Alirza');
-// getName('Farid');
-// getName('Amin');
+"use strict";
 
 
+// function reverseNumber(num) {
 
-// function checkGreater(num1, num2) {
-
-//     if (num1 > num2) {
-//         return num1;
-//     } else {
-//         return num2;
-//     }
-// }
-
-// function checkMax(a, b, c) {
-//     console.log(`Maximum eded: ${checkGreater(checkGreater(a, b), c)}`)
-// }
-
-
-
-// checkMax(8, 10, 5);
-// checkMax(10, 16, 9);
-// checkMax(87, 90, 105);
-
-
-
-
-// function getCurrency() {
-//     let isRub = 1200;
-//     let isDollar = 20;
-//     let total = isRub + isDollar * 75;
-//     console.log(`Bütün depozitlər üzrə məbləğ: ${total} rubl.`);
-// };
-
-// getCurrency();
-
-
-
-
-// function min(a, b) {
-//     if (a <= b) {
-//         console.log(`Minimum eded: ${a}`);
-//     } else {
-//         console.log(`Minimum eded: ${b}`);
-//     }
-// }
-
-// min(109, 10);
-
-
-
-
-// function isLucky(num) {
-
-//     let sumFirstThree = 0;
-//     let sumLastThree = 0;
-
-//     for (let i = 0; i < 3; i++) {
-//         sumFirstThree += num % 10;
-//         num = (num - num % 10) / 10;
-//     }
-
-//     for (let i = 3; i < 6; i++) {
-//         sumLastThree += num % 10;
-//         num = (num - num % 10) / 10;
-//     }
-
-//     if (sumFirstThree === sumLastThree) {
-//         console.log(true)
-//     } else {
-//         console.log(false)
-//     }
-// }
-
-// isLucky(902452);
-
-
-
-
-// function isEven(num) {
-//     if (num > 0) {
-//         if (num % 2 === 0) {
-//             console.log(`${num} ededi cutdur`);
+//     let i = 0;
+//     while (num / 10 > 0 || num / 10 < 0) {
+//         if (num / 10 < 0 && i > 0) {
+//             console.log(-(num % 10))
 //         } else {
-//             console.log(`${num} ededi tekdir`);
+//             console.log(num % 10)
+//         }
+//         num = (num - num % 10) / 10;
+//         i++;
+//     }
+// }
+
+// reverseNumber(1234);
+// reverseNumber(-149);
+
+
+
+
+// function isPrime(num) {
+
+//     if (num === 1) {
+//         console.log('1 ne sade ne murekkebdir')
+//     } else if (Math.round(num) === num && num > 0) {
+//         for (let i = 2; i <= 7; i++) {
+//             if (i === 4 || i === 6) {
+//                 continue;
+//             } else if ((Math.round(num / i) === num / i)) {
+//                 if (num / i > 1) {
+//                     console.log(true);
+//                     break;
+//                 }
+//             } else {
+//                 console.log(false);
+//                 break;
+//             }
 //         }
 //     }
 // }
 
 
-// isEven(7);
+// function showPrimes(start, end) {
+
+//     for (let i = start; i <= end; i++) {
 
 
-
-// function numCounter(text) {
-
-//     let n = text.length;
-
-//     console.log("Bu metnin icerisindeki ededler:")
-
-//     for (let i = 0; i < n; i++) {
-//         if (!Number.isNaN(text[i] * Math.random())) {
-
-//             console.log(text[i])
+//         if (i % 2 >= 1 && i % 3 >= 1 && i % 5 >= 1 && i % 7 >= 1) {
+//             console.log(i);
 //         }
 //     }
-// };
-
-// numCounter('abc6780098opl');
+// }
 
 
+// isPrime(12);
+// isPrime(28);
 
-// function isFactorial(num) {
 
-//     let fact = 1;
 
-//     if (num === 0) {
-//         console.log(`${num}! = ${fact}`);
-//     } else {
-//         for (let i = 1; i <= num; i++) {
-//             fact *= i;
-//         }
-//         console.log(`${num}! = ${fact}`);
+// function getFibonacci(n) {
+
+//     let fib = new Array(n);
+
+//     fib[0] = 0;
+//     fib[1] = 1;
+
+//     for (let i = 0; i < n - 2; i++) {
+//         fib[i + 2] = fib[i] + fib[i + 1];
+//     }
+
+
+//     console.log(fib);
+// }
+
+// getFibonacci(19);
+
+
+
+
+// function evaluateStudent(score, attendance) {
+//     if (score == null || attendance == null) {
+//         console.log("Melumatlar tam deyil")
+//     } else if (score >= 91 && score <= 100) {
+//         console.log(`${score} - A`)
+//         score = 'A'
+//     } else if (score >= 81 && score <= 90) {
+//         console.log(`${score} - B`)
+//         score = 'B'
+//     } else if (score >= 71 && score <= 80) {
+//         console.log(`${score} - C`)
+//         score = 'C'
+//     } else if (score >= 61 && score <= 70) {
+//         console.log(`${score} - D`)
+//         score = 'D'
+//     } else if (score >= 51 && score <= 60) {
+//         console.log(`${score} - E`)
+//         score = 'E'
+//     } else if (score >= 0 && score <= 50) {
+//         console.log(`${score} - F`)
+//         score = 'F'
+//     }
+
+
+//     if (score === 'A' || score === 'B' && attendance > 85) {
+//         console.log("Teqaud qazandiniz")
 //     }
 // }
 
-
-// isFactorial(5);
-
-
-
-// function checkNumber(num) {
-
-//     if (num > 0) {
-//         console.log(`${num} ededi musbetdir`)
-//     } else if (num < 0) {
-//         console.log(`${num} ededi menfidir`)
-//     } else {
-//         console.log("eded sifirdir")
-//     }
-// }
+// evaluateStudent(82, 86);
 
 
 
-// checkNumber(0);
-// checkNumber(-5);
-// checkNumber(190);
+// function isAscending(num) {
 
+//     let result = undefined;
+//     num = String(num);
 
-// const isNumber = +prompt('ededi daxil edin: ');
-// let sum = 0;
-
-// for (let i = 1; i < isNumber; i++) {
-//     if (isNumber % i === 0) {
-//         sum += i;
-//     }
-// }
-
-// if (isNumber >= 1) {
-//     if (sum === isNumber) {
-//         console.log(`${isNumber} ededi mukemmeldir`)
-//     } else {
-//         console.log(`${isNumber} ededi mukemmel deyil`)
-//     }
-// }
-
-
-// let isMonth = prompt('Kicik herfle ayi daxil edin');
-
-// switch (isMonth) {
-
-//     case 'yanvar':
-//     case 'mart':
-//     case 'may':
-//     case 'iyul':
-//     case 'avqust':
-//     case 'dekabr':
-//         console.log(`${isMonth} ayi 31 gun cekir`)
-//         break;
-
-//     case 'aprel':
-//     case 'iyun':
-//     case 'sentyabr':
-//     case 'oktyabr':
-//     case 'noyabr':
-//         console.log(`${isMonth} ayi 30 gun cekir`)
-//         break;
-
-//     case 'fevral':
-//         console.log(`${isMonth} ayi 28 gun cekir`) // calendar of 2026
-//         break;
-
-//     default:
-//         console.log('Error');
-// }
-
-
-
-// let num1 = +prompt('1-ci ededi daxil edin');
-// let num2 = +prompt('2-ci ededi daxil edin');
-
-// if (num1 > 0 && num2 > 0) {
-
-//     while (num1 !== num2) {
-
-//         if (num1 > num2) {
-//             num1 = num1 - num2;
-//         } else if (num1 < num2) {
-//             num2 = num2 - num1;
+//     for (let i = 0; i < num.length - 1; i++) {
+//         if (Number(num[i + 1]) >= Number(num[i])) {
+//             result = true;
+//         } else {
+//             result = false;
+//             console.log(false);
+//             break;
 //         }
 //     }
 
-//     console.log(num1);
-// }
-
-
-// let isWord = prompt('Sozu daxil edin');
-
-// function getReverse(isWord) {
-
-//     let n = isWord.length;
-//     let palindrom = "";
-
-//     for (let i = 0; i < n; i++) {
-//         palindrom += isWord[n - 1 - i];
+//     if (result === true) {
+//         console.log(result);
 //     }
 
-//     return palindrom;
-// }
-
-// if (isWord === getReverse(isWord)) {
-//     console.log(`${isWord} palindromdur`);
-// } else {
-//     console.log(`${isWord} palindrom deyil`);
 // }
 
 
-
-// let isNumber = +prompt('Bir eded daxil edin')
-// let temp = isNumber; // Creating the temporary variable
-// let counter = 0;
-
-// while (isNumber !== 0) {
-//     counter++;
-//     isNumber = (isNumber - isNumber % 10) / 10;
-// }
-
-// let sum = 0;
-// let remainder = 0;
-
-
-// isNumber = temp; // Reassigning the value of the variable temp to isNumber,since isNumber equals to 0 after the while loop ends
-
-// while (isNumber !== 0) {
-//     remainder = (isNumber % 10) ** counter;
-//     sum += remainder;
-//     isNumber = (isNumber - isNumber % 10) / 10;
-// }
-
-// isNumber = temp; // Reassigning the value of the variable temp to isNumber,since isNumber equals to 0 after the while loop ends
-
-
-// if (isNumber === sum) {
-//     console.log(`${isNumber} Armstrong ededidir`)
-// } else {
-//     console.log(`${isNumber} Armstrong ededi deyil`)
-// }
+// isAscending(1145);
+// isAscending(1115);
 
 
 
-// let isText = prompt('metni daxil edin');
-// let isLetter = prompt('herfi daxil edin');
-// let counter = 0;
-// let n = isText.length;
+// function findMinMaxDigit(num) {
 
-// for (let i = 0; i < n; i++) {
-//     if (isText[i] === isLetter) {
-//         counter++;
-//     }
-// }
-
-// console.log(`${isLetter},${counter} defe tekrarlanib`);
+//     num = String(num);
+//     let max = Number(num[0]);
+//     let min = Number(num[0]);
 
 
-
-
-// function integer(a) {
-
-//     if (Math.round(a) === a) {
-//         console.log(true)
-//     } else {
-//         console.log(false)
-//     }
-// }
-
-// integer(5);
-// integer(5.2);
-// integer('%!@#/')
-
-
-// function getSum(isNumber) {
-
-//     let sum = 0;
-//     let remainder = 0;
-
-//     if (isNumber / 100 > 1 && isNumber / 100 < 10)/* Check whether the number really consists of 3 digits */ {
-//         while (isNumber !== 0) {
-
-//             remainder = isNumber % 10;
-//             sum += remainder;
-//             isNumber = (isNumber - isNumber % 10) / 10;
-
+//     for (let i = 0; i < num.length; i++) {
+//         if (Number(num[i]) > max) {
+//             max = Number(num[i]);
+//         } else if (min > Number(num[i])) {
+//             min = Number(num[i]);
 //         }
-//         console.log(`Sum = ${sum}`);
 //     }
+//     console.log(`Maximum element: ${max}`, `Minimum element: ${min}`)
+// }
+
+// findMinMaxDigit(3159);
+
+
+
+// let balance = 1000;
+
+
+// function deposit(amount) {
+
+//     if (amount < 0 || amount === undefined) {
+//         console.log('xeta')
+//         return;
+//     }
+//     console.log(`Result balance: ${balance += amount}`)
 // }
 
 
-// getSum(921);
+// function withdraw(amount) {
+//     if (balance < amount) {
+//         console.log('Kifayet qeder vesait yoxdur')
+//         return;
+//     }
+
+//     console.log(`Result balance: ${balance -= amount}`)
+// }
+
+
+
+// const checkBalance = () => console.log(`Balance: ${balance}`);
+
+
+// deposit(2000);
+// withdraw(200);
+// checkBalance();
+
+
+// function wordCounter(sentence) {
+
+//     let letterCollector = "";
+//     let word = 0;
+
+//     for (let i = 0; i < sentence.length; i++) {
+
+//         if (sentence[i] === " ") {
+//             continue;
+//         } else {
+//             letterCollector += sentence[i];
+//             if (sentence[i + 1] === " ") {
+//                 letterCollector = "";
+//                 word++;
+//             }
+//         }
+//     }
+
+//     console.log((word));
+// }
+
+
+// wordCounter('   Salam     herkese    men   Alirza  necesiniz     ')
 
 
 
 
+// function digitalRoot(num) {
+
+//     let isNew = 0;
+//     while (num > 9) {
+//         num = String(num);
+
+//         let n = num.length;
+//         isNew = 0;
+
+//         for (let i = 0; i < n; i++) {
+//             isNew += Number(num[i]);
+//         }
+
+//         num = isNew;
+//     }
+
+//     console.log(isNew);
+
+// }
+
+
+// digitalRoot(987);
+
+
+// function findLCM(a, b) {
+//     let copy_a = a;
+//     let copy_b = b;
+
+//     if (a > 0 && b > 0 && Math.round(a) === a && Math.round(b) === b) {
+//         while (a !== b) {
+//             if (a > b) {
+//                 a -= b;
+//             } else if (a < b) {
+//                 b -= a;
+//             }
+//         }
+
+//         console.log(`LCM = ${copy_a * copy_b / a}`)
+//     }
+
+// }
 
 
 
+// findLCM(16, 30)
